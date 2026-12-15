@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5%;max-width:1180px;color:#18362f;background:#fbfaf6;font:17px/1.6 system-ui,sans-serif}
+a{color:#00634e;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#98204f}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav,footer{padding:24px 0;font-size:15px}
+nav a{text-decoration:none;font-weight:600}
+nav a:first-child{margin-right:auto;letter-spacing:.08em}
+header,section,footer{border-top:1px solid #c7d4ca}
+header,section{padding:36px 0}
+header.row{gap:5%;flex-wrap:nowrap;padding:56px 0}
+header img{width:30%;border-radius:3px}
+h1,h2,h3{font:normal clamp(38px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0 0 18px}
+h2{font-size:35px}h3{font-size:25px;line-height:1.26;letter-spacing:-.015em;margin-bottom:8px}
+small{display:block;color:#546a5e;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:bold;margin-bottom:14px}
+p{max-width:68ch;margin:12px 0}
+article+article{margin-top:24px}
+.grid{display:grid;grid-template-columns:26% auto;gap:4%}
+.event{background:#e2eee6;padding:24px;margin-bottom:24px;border-left:4px solid #306450}
+label{font-size:14px;font-weight:bold;flex:auto}
+select,input{display:block;width:100%;font:inherit;padding:9px;color:inherit;background:white;border:1px solid #9faea6;border-radius:4px}
+.scroll{overflow:auto;max-height:62vh}
+table{font-size:14px;white-space:nowrap;border-collapse:collapse;width:100%}
+th{position:sticky;top:0;background:#18362f;color:white;text-align:left}
+button{color:inherit;font:inherit;background:none;border:0;padding:10px 6px;cursor:pointer}
+td{padding:6px;border-bottom:1px solid #dfe4de}
+tr:nth-child(even){background:white}
+.gold,.silver,.bronze{font-weight:bold}
+.gold{color:#835a02}.silver{color:#545f6a}.bronze{color:#903913}
+@media(max-width:720px){.grid{display:block}header.row{flex-direction:column-reverse;align-items:start;padding:28px 0;gap:20px}header img{width:150px}nav{gap:12px;font-size:14px}nav a:first-child{width:100%}section{padding:26px 0}}

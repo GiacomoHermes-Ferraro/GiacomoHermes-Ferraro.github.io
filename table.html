@@ -1,31 +1,16 @@
-<style>
-    th { cursor: pointer; }
-  .asc::after {
-    content: " ▲";
-  }
-  .desc::after {
-    content: " ▼";
-  }
-</style>
-
-<table id="data-table">
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITAMO · Medagliere 2020–2024</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<nav><a href="index.html">G. H. Ferraro</a><a href="itamo.html">ITAMO</a><a href="olimat/index.html">Stage Olimat 2027 →</a></nav>
+<main><header><small>Olimpiadi della Matematica · ITAMO</small><h1>Medagliere 2020–2024</h1><p>Versione alternativa conservata per i collegamenti esistenti. Alcuni nomi e distretti differiscono dal <a href="itamo.html">medagliere principale</a>.</p></header>
+<div class="row"><label>Anno<select id="year"><option value="">Tutti</option><option >2024</option><option >2023</option><option >2022</option><option >2021</option><option >2020</option></select></label>
+<label>Distretto<select id="district"><option value="">Tutti</option></select></label>
+<label>Nome o cognome<input type="search" id="search"></label></div>
+<p id="count" aria-live="polite"></p>
+<div class="scroll" tabindex="0"><table id="data-table">
     <thead>
     <tr>
-        <th onclick="sortTable(0)">Cognome</th>
-        <th onclick="sortTable(1)">Nome</th>
-        <th onclick="sortTable(2)">P1</th>
-        <th onclick="sortTable(3)">P2</th>
-        <th onclick="sortTable(4)">P3</th>
-        <th onclick="sortTable(5)">P4</th>
-        <th onclick="sortTable(6)">P5</th>
-        <th onclick="sortTable(7)">P6</th>
-        <th onclick="sortTable(8)">Totale</th>
-        <th onclick="sortTable(9)">Medaglia</th>
-        <th>Classe</th>
-        <th>Distretto</th>
-        <th>Punti distretto</th>
-        <th>Anno</th>
-    </tr> 
+        <th><button type="button">Cognome ↕</button></th><th><button type="button">Nome ↕</button></th><th><button type="button">P1 ↕</button></th><th><button type="button">P2 ↕</button></th><th><button type="button">P3 ↕</button></th><th><button type="button">P4 ↕</button></th><th><button type="button">P5 ↕</button></th><th><button type="button">P6 ↕</button></th><th><button type="button">Totale ↕</button></th><th><button type="button">Medaglia ↕</button></th><th><button type="button">Classe ↕</button></th><th><button type="button">Distretto ↕</button></th><th><button type="button">Punti distretto ↕</button></th><th><button type="button">Anno ↕</button></th></tr> 
     </thead>
     <tbody>
     <tr>
@@ -24173,4 +24158,5 @@
         <td>2020</td>
     </tr>
     </tbody>
-</table>
+</table></div></main>
+<script src="assets/medaglie.js"></script></body></html>
