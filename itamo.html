@@ -14,23 +14,62 @@
 #districtStats .num{display:inline-block;text-align:right;min-width:52px}
 #districtStats .kind{font-size:12px;color:#586b79}
 #districtStats .est{background:#ebf4f380}
+
+.mobileOnly,#info>summary{display:none}
+@media(max-width:850px){
+body{padding:16px 3vw;font-size:15px}body>strong{font-size:12px}h1{font-size:clamp(25px,7vw,36px);margin:4px 0}body>p{margin:0 0 10px;font-size:14px}
+section,#districtStats .scroll,body>small{display:none}
+.mobileOnly,#info>summary{display:block}
+#info>summary{display:list-item;cursor:pointer;color:#175862;font-weight:600;padding:8px 0}
+#info{font-size:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+form label,form button{min-width:0;width:100%;margin:0}
+form label:last-of-type{grid-column:1/-1;grid-row:1}
+input,select,button{height:44px;padding:7px;min-width:0;max-width:100%}
+#count{margin:8px 0;font-weight:600}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 16% 14% 12% 9% 12px;align-items:center;text-align:center;padding:9px 5px 9px 9px;font-size:14px;min-height:54px;font-variant-numeric:tabular-nums;list-style:none;cursor:pointer}
+.line::-webkit-details-marker{display:none}
+.line>*{min-width:0;overflow-wrap:anywhere}
+.line>:first-child{text-align:left}
+.line small{font-size:12px;line-height:1.35}
+.line .who{line-height:1.35;padding-right:4px}
+.who b{display:block;margin-bottom:2px}
+.line:after{content:'⌄';color:#176369;font-size:16px}
+details[open]>.line:after{transform:rotate(180deg)}
+.line.head{background:#192f4c;color:white;font-size:12px;min-height:38px;cursor:default;position:sticky;top:0;z-index:2;border-radius:7px 7px 0 0}
+.line.head:after{content:''}
+#cards details,#compactStats details{background:white;border-bottom:1px solid #dfe5ec}
+#cards details:nth-child(even),#compactStats details:nth-child(even){background:#edf1f6}
+#cards details[open],#compactStats details[open]{background:#e2f2ef}
+.prize{font-size:18px;color:#946000}
+.moreInfo{padding:2px 10px 12px;font-size:14px;overflow-wrap:anywhere}
+.scores{display:grid;grid-template-columns:repeat(6,1fr);margin-top:7px;text-align:center;background:white;border-radius:6px;padding:5px}
+.scores b{display:block;font-size:12px;color:#175862}
+#compactStats .line{grid-template-columns:23% 19% 18% 19% 16% 5%;font-size:13px;padding:6px}
+#compactStats .head{background:#215d65;font-size:12px}
+#compactStats small{display:block}
+#more{width:100%;margin-top:10px}
+#backTop{position:fixed;right:10px;bottom:14px;z-index:3;box-shadow:0 2px 8px #0003;border-radius:50%;width:44px;height:44px;color:white;background:#175862;text-align:center;line-height:44px;text-decoration:none;font-size:22px}
+#backTop[hidden],#more[hidden]{display:none}
+footer{padding-bottom:50px}
+}
 </style>
-<body><strong>ITAMO &nbsp; / &nbsp; CESENATICO &nbsp; 2003–2026</strong>
+<body id="top"><strong>ITAMO &nbsp; / &nbsp; CESENATICO &nbsp; 2003–2026</strong>
 <h1>Medagliere nazionale</h1>
 <p>Finali individuali delle Olimpiadi della Matematica</p>
-<aside id="old"><b>Dati storici</b> · Fino al 2012 mancano i dati territoriali. I risultati dal 2003 al 2019 provengono dal Medagliere UMI e sono stati raccolti prima che andasse offline. Per il periodo 2013–2019 i distretti sono stati ricostruiti dagli elenchi degli ammessi e dalle quote UMI. Nel 2018 sono disponibili 297 risultati su 300 posti.</aside><aside id="note"><b>2026 · Solo medagliati.</b> I totali provengono dalla premiazione. Mancano i punteggi dei singoli problemi, le menzioni e gli altri risultati.</aside>
-<form id="filters"><label>Anno<select id="year"><option value="">Tutti gli anni</option></select></label>
+<details open id="info"><summary>Informazioni sui dati</summary><aside id="old"><b>Dati storici</b> · Fino al 2012 mancano i dati territoriali. I risultati dal 2003 al 2019 provengono dal Medagliere UMI e sono stati raccolti prima che andasse offline. Per il periodo 2013–2019 i distretti sono stati ricostruiti dagli elenchi degli ammessi e dalle quote UMI. Nel 2018 sono disponibili 297 risultati su 300 posti.</aside><aside id="note"><b>2026 · Solo medagliati.</b> I totali provengono dalla premiazione. Mancano i punteggi dei singoli problemi, le menzioni e gli altri risultati.</aside>
+</details><form id="filters"><label>Anno<select id="year"><option value="">Tutti gli anni</option></select></label>
 <label>Distretto attuale<select id="district"><option value="">Tutti i distretti</option></select></label>
 <label>Riconoscimento<select id="award"><option value="">Tutti</option><option>Oro</option><option>Argento</option><option>Bronzo</option><option>Menzione</option><option>Assente</option></select></label>
 <label>Nome o cognome<input type="search" id="query" placeholder="Cerca…"></label><button type="reset">Azzera filtri</button></form>
 <small>Il filtro include i distretti precedenti agli accorpamenti. La tabella riporta il distretto dell’anno di gara.</small><details id="districtStats" open hidden>
 <summary id="districtTitle"></summary>
 <p>Il confronto segue anno e distretto. I filtri per nome e riconoscimento si applicano solo ai risultati individuali.</p>
-<div class="scroll"><table aria-label="Scuole, finalisti e posti per distretto"><thead><tr><th>Anno</th><th>Distretto storico</th><th>Scuole iscritte</th><th>Finalisti in proporzione</th><th>Finalisti registrati</th><th>Posti base</th><th>Posti personali</th></tr></thead><tbody id="districtBody"></tbody></table></div>
+<div class="mobileOnly" id="compactStats"></div><div class="scroll"><table aria-label="Scuole, finalisti e posti per distretto"><thead><tr><th>Anno</th><th>Distretto storico</th><th>Scuole iscritte</th><th>Finalisti in proporzione</th><th>Finalisti registrati</th><th>Posti base</th><th>Posti personali</th></tr></thead><tbody id="districtBody"></tbody></table></div>
 <p><b>In proporzione</b> indica quanti finalisti avrebbe il distretto se fossero distribuiti in proporzione alle scuole iscritte ai Giochi di Archimede. Le frazioni confrontano il distretto con il totale nazionale. Il trattino indica un dato non disponibile.</p>
 <p><b>Finalisti registrati</b> conta i risultati in archivio, esclusi gli assenti dichiarati. Nel 2018 mancano tre risultati. Per il 2026 il confronto usa i convocati, perché le presenze non sono ancora note.</p>
 <p>I posti personali sono le quote ad personam fino al 2024 e le quote nazionali dal 2025, qui associate al distretto di provenienza. Per le scuole del 2016 si usano i valori della formula UMI, per il 2024 la colonna «precedente» del prospetto 2025.</p>
-</details><div id="count" aria-live="polite"></div><section><table><thead><tr><th>Cognome</th><th>Nome</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>Totale</th><th>Medaglia</th><th>Classe</th><th>Distretto</th><th>Anno</th></tr></thead><tbody>
+</details><div id="count" aria-live="polite"></div><div class="mobileOnly"><div class="line head"><span>Concorrente</span><span>Dist.</span><span>Anno</span><span>Punti</span><span aria-label="Premio">★</span></div><div id="cards"></div><button id="more" hidden>Mostra altri risultati</button><a id="backTop" hidden href="#top" aria-label="Torna in cima">↑</a></div><section><table><thead><tr><th>Cognome</th><th>Nome</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>Totale</th><th>Medaglia</th><th>Classe</th><th>Distretto</th><th>Anno</th></tr></thead><tbody>
 <tr><td>Urselli</td><td>Ciro</td><td></td><td></td><td></td><td></td><td></td><td></td><td>38</td><td>ORO</td><td>5</td><td>Brindisi / Taranto</td><td>2026</td></tr>
 <tr><td>Gastaudo</td><td>Enea</td><td></td><td></td><td></td><td></td><td></td><td></td><td>37</td><td>ORO</td><td>3</td><td>Torino</td><td>2026</td></tr>
 <tr><td>Roccaforte</td><td>Federico</td><td></td><td></td><td></td><td></td><td></td><td></td><td>36</td><td>ORO</td><td>5</td><td>Catania</td><td>2026</td></tr>
@@ -7122,7 +7161,7 @@ function summaryFor(d,y){
  const panel=el('districtStats');
  if(!d){panel.hidden=true;lastStats='';return}
  if(lastStats===d+y)return;
- lastStats=d+y;panel.hidden=false;panel.open=true;
+ lastStats=d+y;panel.hidden=false;panel.open=!mobile.matches;
  el('districtTitle').textContent=d+' · Scuole, finalisti e posti'+(y?' · '+y:'');
  el('districtBody').innerHTML=stats[d].filter(r=>!y||r[0]===Number(y)).map(([year,name,n,total,p,all,base,extra])=>{
  const proportional=total?decimal(n*all/total):'—';
@@ -7130,6 +7169,34 @@ function summaryFor(d,y){
  return '<tr><td>'+year+'</td><td>'+name+'</td><td>'+fraction(n,total)+'</td><td class="est">'+proportional+'</td><td>'+fraction(p,all)+note+'</td><td>'+base+'</td><td>'+extra+'</td></tr>';
  }).join('');
 }
+
+const mobile=matchMedia('(max-width:850px)'),codes={"Agrigento": "AG", "Alessandria": "AL", "Ancona": "AN", "Aosta": "AO", "Arezzo": "AR", "Ascoli Piceno": "AP", "Asti": "AT", "Avellino": "AV", "Bari": "BA", "Belluno": "BL", "Benevento": "BN", "Bergamo": "BG", "Biella": "BI", "Bologna": "BO", "Bolzano": "BZ", "Brescia": "BS", "Brindisi": "BR", "Cagliari": "CA", "Caltanissetta": "CL", "Campobasso": "CB", "Caserta": "CE", "Catania": "CT", "Catanzaro": "CZ", "Chieti": "CH", "Como": "CO", "Cosenza": "CS", "Cremona": "CR", "Crotone": "KR", "Cuneo": "CN", "Enna": "EN", "Estero": "EE", "Fermo": "FM", "Ferrara": "FE", "Firenze": "FI", "Foggia": "FG", "Forlì-Cesena": "FC", "Frosinone": "FR", "Genova": "GE", "Gorizia": "GO", "Grosseto": "GR", "Imperia": "IM", "Isernia": "IS", "La Spezia": "SP", "Latina": "LT", "Lecce": "LE", "Lecco": "LC", "Livorno": "LI", "Lodi": "LO", "Lucca": "LU", "L’Aquila": "AQ", "Macerata": "MC", "Mantova": "MN", "Massa-Carrara": "MS", "Matera": "MT", "Messina": "ME", "Milano": "MI", "Modena": "MO", "Monza-Brianza": "MB", "Napoli": "NA", "Novara": "NO", "Nuoro": "NU", "Oristano": "OR", "Padova": "PD", "Palermo": "PA", "Parma": "PR", "Pavia": "PV", "Perugia": "PG", "Pesaro e Urbino": "PU", "Pescara": "PE", "Piacenza": "PC", "Pisa": "PI", "Pistoia": "PT", "Pordenone": "PN", "Potenza": "PZ", "Prato": "PO", "Ragusa": "RG", "Ravenna": "RA", "Reggio Calabria": "RC", "Reggio Emilia": "RE", "Rieti": "RI", "Rimini": "RN", "Roma": "RM", "Rovigo": "RO", "Salerno": "SA", "Sassari": "SS", "Savona": "SV", "Siena": "SI", "Siracusa": "SR", "Sondrio": "SO", "Taranto": "TA", "Teramo": "TE", "Terni": "TR", "Torino": "TO", "Trapani": "TP", "Trento": "TN", "Treviso": "TV", "Trieste": "TS", "Udine": "UD", "Varese": "VA", "Venezia": "VE", "Verbano-Cusio-Ossola": "VB", "Vercelli": "VC", "Verona": "VR", "Vibo Valentia": "VV", "Vicenza": "VI", "Viterbo": "VT"};
+const shortName=name=>name?name.split(' / ').map(x=>codes[x]||x).join('/<wbr>'):'—';
+const escapeText=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const medals={ORO:'🥇',ARGENTO:'🥈',BRONZO:'🥉',MENZIONE:'★'};
+let visibleRows=[],shown=0;
+function addCards(){
+ const batch=visibleRows.slice(shown,shown+80);
+ el('cards').insertAdjacentHTML('beforeend',batch.map(([tr])=>{
+  const c=Array.from(tr.cells,x=>escapeText(x.textContent)),abs=c[8]==='ASSENTE';
+  const scores=abs?'Assente':c[12]==='2026'?'Punteggi per problema non disponibili': '<div class="scores">'+c.slice(2,8).map((v,i)=>'<span><b>P'+(i+1)+'</b>'+v+'</span>').join('')+'</div>';
+  return '<details><summary class="line"><span class="who"><b>'+c[0]+'</b>'+c[1]+'</span><small>'+shortName(c[11])+'</small><span>'+c[12]+'</span><b>'+(abs?'Ass.':c[8])+'</b><span class="prize" aria-label="'+c[9]+'">'+(medals[c[9]]||'')+'</span></summary><div class="moreInfo">'+[c[11],c[10]?'Classe '+c[10]:'',c[9]].filter(Boolean).join(' · ')+'<div>'+scores+'</div></div></details>';
+ }).join(''));
+ shown+=batch.length;el('more').hidden=shown>=visibleRows.length;
+}
+function mobileView(d,y){
+ if(!mobile.matches)return;
+ el('cards').replaceChildren();visibleRows=data.filter(([tr])=>!tr.hidden);shown=0;addCards();
+ if(!d)return;
+ el('compactStats').innerHTML='<div class="line head"><span>Anno</span><span>Scuole</span><span>Attesi</span><span>Finalisti</span><span>Posti</span></div>'+stats[d].filter(r=>!y||r[0]===+y).map(([yr,g,n,t,p,a,b,e])=>{
+ const kind=yr===2026?'Convocati':'Finalisti registrati',partial=yr===2018&&['Caserta','Chieti','L’Aquila'].includes(g);
+ return '<details><summary class="line"><span><b>'+yr+'</b><small>'+shortName(g)+'</small></span><span>'+(t?decimal(100*n/t)+'%':'—')+'</span><span>'+(t?decimal(n*a/t):'—')+'</span><span>'+p+(yr===2026?'<small>conv.</small>':partial?'<small>parz.</small>':'')+'</span><span>'+b+'+'+e+'</span></summary><div class="moreInfo"><b>'+g+'</b><br>Scuole '+fraction(n,t)+'<br>'+kind+' '+fraction(p,a)+(partial?' (dato parziale)':'')+'<br>Posti base '+b+' · '+(yr>=2025?'Nazionali':'Ad personam')+' '+e+'</div></details>';
+ }).join('');
+}
+el('more').onclick=addCards;
+function setMode(){el('info').open=!mobile.matches;el('districtStats').open=!mobile.matches;filter()}
+mobile.addEventListener('change',setMode);
+window.addEventListener('scroll',()=>el('backTop').hidden=scrollY<550,{passive:true});
 function filter(){
  const y=el('year').value,d=el('district').value,m=el('award').value.toUpperCase(),q=norm(el('query').value).split(/\s+/);
  const old=y!==''&&+y<2013;
@@ -7138,7 +7205,7 @@ function filter(){
  summaryFor(old?"":d,y);let n=0;for(const [tr,a,b,c,s] of data){
  tr.hidden=!!((y&&y!==a)||(!old&&d&&d!==b)||(m&&m!==c)||!q.every(t=>s.includes(t)));tr.classList.toggle("striped", !tr.hidden && ++n % 2 === 0);
  }
- el('count').textContent=n===1?'1 risultato':n+' risultati';el('note').hidden=!!y&&y!=='2026';document.querySelector('section').scrollTop=0;
+ mobileView(old?'':d,y);el('count').textContent=n===1?'1 risultato':n+' risultati';el('note').hidden=!!y&&y!=='2026';document.querySelector('section').scrollTop=0;
 }
-el('filters').oninput=filter;el('filters').onreset=()=>setTimeout(filter,0);el('filters').onsubmit=e=>e.preventDefault();filter()
+el('filters').oninput=filter;el('filters').onreset=()=>setTimeout(filter,0);el('filters').onsubmit=e=>e.preventDefault();setMode()
 </script></body></html>
