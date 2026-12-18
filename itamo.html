@@ -92,6 +92,8 @@ nav button{flex:1;padding:6px 3px;height:auto;min-height:44px;font-size:14px}
 .mapinfo small{display:block;margin-top:3px}
 #mapgrid article.prizes svg{max-height:none}
 @media(max-width:600px){#mapgrid .prizes text{font-size:14px}.period input{height:36px}}
+#individualPanel section tr.yearStart>td{border-top:3px solid #487783;padding-top:15px}
+#cards details.yearStart{border-top:3px solid #487783;margin-top:6px}
 </style>
 <body id="top"><strong>ITAMO &nbsp; / &nbsp; CESENATICO &nbsp; 2003–2026</strong>
 <h1>Medagliere nazionale</h1>
@@ -7235,7 +7237,7 @@ function addCards(){
  el('cards').insertAdjacentHTML('beforeend',batch.map(([tr])=>{
   const c=Array.from(tr.cells,x=>escapeText(x.textContent)),abs=c[9].startsWith('ASSENTE');
   const scores=abs?'':c[12]==='2026'?'Punteggi per problema non disponibili': '<div class="scores">'+c.slice(2,8).map((v,i)=>'<span><b>P'+(i+1)+'</b>'+v+'</span>').join('')+'</div>';
-  return '<details><summary class="line"><span class="who"><b>'+c[0]+'</b>'+c[1]+'</span><small>'+shortName(c[11])+'</small><span>'+c[12]+'</span><b>'+c[8]+'</b><span class="prize" aria-label="'+c[9]+'">'+(medals[c[9]]||'')+'</span></summary><div class="moreInfo">'+[c[11],c[10]?'Classe '+c[10]:'',c[9]].filter(Boolean).join(' · ')+'<div>'+scores+'</div></div></details>';
+  return '<details'+(tr.classList.contains('yearStart')?' class="yearStart"':'')+'><summary class="line"><span class="who"><b>'+c[0]+'</b>'+c[1]+'</span><small>'+shortName(c[11])+'</small><span>'+c[12]+'</span><b>'+c[8]+'</b><span class="prize" aria-label="'+c[9]+'">'+(medals[c[9]]||'')+'</span></summary><div class="moreInfo">'+[c[11],c[10]?'Classe '+c[10]:'',c[9]].filter(Boolean).join(' · ')+'<div>'+scores+'</div></div></details>';
  }).join(''));
  shown+=batch.length;el('more').hidden=shown>=visibleRows.length;
 }
@@ -7252,8 +7254,10 @@ function filter(){
  const old=y!==''&&+y<2013;
  el('old').hidden=!!y&&+y>=2020;el('district').disabled=old;
  if(old)el('district').value='';
- let n=0;for(const [tr,a,b,c,s] of data){
- tr.hidden=!!((y&&y!==a)||(!old&&d&&d!==b)||(m&&m!==c)||!q.every(t=>s.includes(t)));tr.classList.toggle("striped", !tr.hidden && ++n % 2 === 0);
+ let n=0,lastYear=null;for(const [tr,a,b,c,s] of data){
+ tr.hidden=!!((y&&y!==a)||(!old&&d&&d!==b)||(m&&m!==c)||!q.every(t=>s.includes(t)));tr.classList.toggle('yearStart',!tr.hidden && lastYear!==null && lastYear!==a);
+ if(!tr.hidden)lastYear=a;
+ tr.classList.toggle("striped", !tr.hidden && ++n % 2 === 0);
  }
  mobileView();el('count').textContent=n===1?'1 risultato':n+' risultati';el('note').hidden=!!y&&y!=='2026';document.querySelector('section').scrollTop=0;
 }
